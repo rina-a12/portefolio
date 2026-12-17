@@ -1,0 +1,245 @@
+/* ==========================================================
+   PORTFOLIO – feuille de style
+   Pour changer l’apparence : modifie les couleurs et polices
+   dans le bloc :root juste en dessous.
+   ========================================================== */
+
+:root {
+  --fond: #eef1f6;
+  --surface: #ffffff;
+  --texte: #14213d;
+  --texte-doux: #4a5672;
+  --accent: #2f54eb;
+  --accent-fonce: #1f3bb3;
+  --surligneur: #ffd23f;
+  --bordure: #cdd5e3;
+
+  --police-titre: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --police-texte: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --largeur: 68rem;
+  --rayon: 0.75rem;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  line-height: 1.1;
+  margin: 0;
+}
+
+p { margin: 0; }
+
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.site-header,
+.hero,
+.projects,
+.about,
+.contact,
+.site-footer {
+  width: min(100% - 2.5rem, var(--largeur));
+  margin-inline: auto;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+/* ---------- En-tête ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem;
+}
+
+.logo {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.site-header nav { display: flex; gap: 1.5rem; }
+
+.site-header nav a {
+  color: var(--texte);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-header nav a:hover { color: var(--accent); }
+
+/* ---------- Accueil ---------- */
+.hero {
+  padding-block: clamp(3rem, 10vw, 7rem) clamp(3rem, 8vw, 5rem);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7.5vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+
+.marker {
+  background: linear-gradient(transparent 58%, var(--surligneur) 58%);
+  padding-inline: 0.1em;
+}
+
+.hero-text {
+  max-width: 38rem;
+  margin-block: 1.75rem 2rem;
+  color: var(--texte-doux);
+  font-size: 1.2rem;
+}
+
+/* ---------- Boutons ---------- */
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.button:hover { background: var(--accent-fonce); }
+
+/* ---------- Projets ---------- */
+.projects { padding-block: 3rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-image {
+  aspect-ratio: 16 / 10;
+  background: #dfe5f1;
+  display: grid;
+  place-items: center;
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.card h3 { font-size: 1.3rem; font-weight: 700; }
+
+.card-body p { color: var(--texte-doux); }
+
+.tags, .skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tags li, .skills li {
+  background: var(--fond);
+  border-radius: 999px;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.card-link {
+  margin-top: auto;
+  font-weight: 500;
+}
+
+.card-soon {
+  background: transparent;
+  border-style: dashed;
+}
+
+.card-soon .card-image { background: transparent; }
+
+/* ---------- À propos ---------- */
+.about { padding-block: 3rem; }
+
+.about-content {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 42rem;
+}
+
+.skills li { background: var(--surface); border: 1px solid var(--bordure); }
+
+/* ---------- Contact ---------- */
+.contact {
+  padding-block: 3rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.contact h2 { margin-bottom: 0; }
+
+.social { display: flex; gap: 1.5rem; }
+
+/* ---------- Pied de page ---------- */
+.site-footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+}
